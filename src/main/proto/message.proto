@@ -1,0 +1,16 @@
+syntax = "proto3";
+package mock.grpc;
+
+import "google/protobuf/empty.proto";
+
+message SaveRequest {
+  string text = 1;
+}
+
+message SaveResponse {
+  string id = 1;
+}
+
+service MockService {
+    rpc SaveMessage (SaveRequest) returns (SaveResponse);
+}

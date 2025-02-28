@@ -1,0 +1,31 @@
+name: Jfrog publish
+# Controls when the workflow will run
+on:
+  push:
+    branches: [ master ]
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  build:
+    name: Gradle Publish to Jfrog
+    # The type of runner that the job will run on
+    runs-on: java-runner
+    timeout-minutes: 15
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Get composite steps run repo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: tokenio/composite-actions
+          ref: master
+          path: .github/composite-actions
+          ssh-key: ${{ secrets.GIT_SSH_KEY }}
+      - name: Build and publish to Jfrog
+        uses: ./.github/composite-actions/java-21/publish
+        with:
+          jfrog_username: ${{ secrets.JFROG_USERNAME }}
+          jfrog_password: ${{ secrets.JFROG_PASSWORD }}

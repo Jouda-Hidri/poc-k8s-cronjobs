@@ -1,0 +1,24 @@
+# Gradle-related
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# IDE-specific files (if applicable)
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Logs and OS-specific files
+*.log
+.DS_Store
+Thumbs.db
+
+# Java dependencies
+**/out/
+**/bin/
+**/*.class
+
+# Generated files
+target/
