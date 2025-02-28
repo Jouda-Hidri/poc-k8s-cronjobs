@@ -17,7 +17,7 @@ WORKDIR /home/gradle/src
 RUN ./gradlew clean shadowJar -Partifactory_user="$artifactory_user" -Partifactory_password="$artifactory_password" --no-daemon --stacktrace
 
 FROM 660896697992.dkr.ecr.eu-central-1.amazonaws.com/sre-tools:java21-base
-COPY --from=builder /home/gradle/src/service/build/libs/*.jar /home/nonroot/app.jar
+COPY --from=builder /home/gradle/src/build/libs/*.jar /home/nonroot/app.jar
 
 ENV JAVA_TOOL_OPTIONS="\
     -XX:+PrintGCDetails \
