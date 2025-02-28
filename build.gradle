@@ -51,6 +51,14 @@ sourceSets {
     }
 }
 
+jar {
+    manifest {
+        attributes(
+            "Main-Class": "io.token.k8scronjobs.K8scronjobsApplication"
+        )
+    }
+}
+
 protobuf {
     protoc {
         // Download protoc binary (ensure this is the latest version of protoc)
