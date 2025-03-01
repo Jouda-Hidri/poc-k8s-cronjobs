@@ -1,27 +1,34 @@
 # POC for Kubernetes CronJobs and SpringBatch
 
 This POC simulates 3 cases:    
-1/ When we call a gRPC service from command line.    
-2/ When we trigger a SpringBatch job that sends a message to a gRPC service.    
-3/ When we trigger a SpringBatch job without sending any request to a gRPC service.    
+1/ Calling a gRPC service from command line.    
+2/ Scheduling a SpringBatch job `job1` that calls the gRPC service.    
+3/ Scheduling a SpringBatch job `job2` without calling the gRPC service.    
 
-To be able to trigger the jobs while the gRPC service is up and running, we define an environment variable for the port.    
-We set it for the gRPC service and unset it for the SpringBatch jobs.    
+## Local
+To be able to trigger the jobs while the gRPC service is up and running, we define an environment variable for the gRPC port.    
+The default is 9090 for the gRPC service and we set it to random for the SpringBatch jobs.    
 
-Start gRPC service
+Start gRPC service:
+* Using Gradle:
 ```
-export GRPC_SERVER_PORT=9090
+export GRPC_SERVER_PORT=9090 # default value
 ./gradlew bootRun
+```
+* Using Docker:
+```
+docker build -t k8scronjobs .
+docker run -p 9090:9090 k8scronjobs
 ```
 Send gRPC request
 ```
-grpcurl -plaintext -d '{"text": "Hello, World!"}' localhost:9090 mock.grpc.MockService/SaveMessage
+grpcurl -plaintext -d '{"text": "Hello from CLI!"}' localhost:9090 mock.grpc.MockService/SaveMessage
 ```
 
 Trigger SpringBatch jobs
 ```
-unset GRPC_SERVER_PORT
+export GRPC_SERVER_PORT=0
 ./gradlew clean build
-java -jar build/libs/k8scronjobs-0.0.1-SNAPSHOT.jar job1
-java -jar build/libs/k8scronjobs-0.0.1-SNAPSHOT.jar job2
+java -jar build/libs/k8scronjobs-0.0.1.jar job1
+java -jar build/libs/k8scronjobs-0.0.1.jar job2
 ```

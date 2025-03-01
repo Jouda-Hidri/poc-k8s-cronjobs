@@ -27,9 +27,7 @@ public class K8scronjobsApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        if (args.length == 0) {
-            log.warn("No args");
-        } else {
+        if (args.length != 0) {
             switch (args[0]) {
                 case "job1":
                     LocalDateTime currentDate1 = LocalDateTime.now();
@@ -44,18 +42,13 @@ public class K8scronjobsApplication implements CommandLineRunner {
                     jobLauncher.run(job2, new JobParameters());
                     System.exit(0);
                     break;
-
-                default:
-                    log.error("Unknown job {}", args[0]);
-                    System.exit(1);
-                    break;
             }
         }
+        log.info("gRPC server is running...");
     }
 
-
     public static void main(String[] args) {
-		SpringApplication.run(K8scronjobsApplication.class, args);
-	}
+        SpringApplication.run(K8scronjobsApplication.class, args);
+    }
 
 }
