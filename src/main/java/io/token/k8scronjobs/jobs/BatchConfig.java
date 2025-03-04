@@ -24,7 +24,7 @@ public class BatchConfig {
 
     private static final Logger log = LoggerFactory.getLogger(BatchConfig.class);
 
-    ManagedChannel channel = ManagedChannelBuilder.forAddress("localhost", 9090)
+    ManagedChannel channel = ManagedChannelBuilder.forTarget("k8scronjobs.development.svc.cluster.local:443") //localhost:9090
             .usePlaintext()
             .build();
     MockServiceGrpc.MockServiceBlockingStub blockingStub = MockServiceGrpc.newBlockingStub(channel);
