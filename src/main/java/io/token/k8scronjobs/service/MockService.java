@@ -20,6 +20,9 @@ public class MockService extends MockServiceImplBase {
     @Override
     public void saveMessage(SaveRequest request, StreamObserver<SaveResponse> response) {
         log.info("Save message: {} ", request.getText());
+        if (list.size() > 10) {
+            list.clear();
+        }
         list.add(request.getText());
         response.onNext(
                 SaveResponse
