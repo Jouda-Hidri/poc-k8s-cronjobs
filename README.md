@@ -6,6 +6,11 @@ This POC simulates 3 cases:
 3/ Scheduling a SpringBatch job `job2` without calling the gRPC service.    
 
 ## Local
+
+For local testing, we should make the following changes:    
+Change gRPC URL from `k8scronjobs.development.svc.cluster.local:443` to `localhost:9090` on `BatchConfig.java`    
+And set server.port to random on application.properties: `server.port=0`    
+
 To be able to trigger the jobs while the gRPC service is up and running, we define an environment variable for the gRPC port.    
 The default is 9090 for the gRPC service and we set it to random for the SpringBatch jobs.    
 
